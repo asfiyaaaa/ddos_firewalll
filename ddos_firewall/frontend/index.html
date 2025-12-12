@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDoS Firewall - Real-time Monitoring</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ DDoS Firewall Dashboard</h1>
+            <div class="status-indicator">
+                <span id="connectionStatus" class="status-dot"></span>
+                <span id="connectionText">Connecting...</span>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <!-- Real-time Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <h3>Requests (Last Min)</h3>
+                        <p class="stat-value" id="requestsLastMin">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card blocked">
+                    <div class="stat-icon">🚫</div>
+                    <div class="stat-content">
+                        <h3>Blocked (Last Min)</h3>
+                        <p class="stat-value" id="blockedLastMin">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card warning">
+                    <div class="stat-icon">🔒</div>
+                    <div class="stat-content">
+                        <h3>Active Blocks</h3>
+                        <p class="stat-value" id="activeBlocks">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card danger">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-content">
+                        <h3>Recent Attacks</h3>
+                        <p class="stat-value" id="recentAttacks">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="content-grid">
+                <!-- Top Attackers -->
+                <div class="panel">
+                    <h2>🔥 Top Attackers (Last Hour)</h2>
+                    <div id="topAttackers" class="attackers-list">
+                        <p class="empty-state">No attacks detected</p>
+                    </div>
+                </div>
+
+                <!-- Blocked IPs -->
+                <div class="panel">
+                    <h2>🚫 Blocked IP Addresses</h2>
+                    <div id="blockedIPs" class="blocked-list">
+                        <p class="empty-state">No blocked IPs</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Panel -->
+            <div class="panel full-width">
+                <h2>📈 24-Hour Statistics</h2>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Requests:</span>
+                        <span class="stat-number" id="totalRequests24h">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Blocked Requests:</span>
+                        <span class="stat-number" id="blockedRequests24h">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Block Rate:</span>
+                        <span class="stat-number" id="blockRate">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Attacks Table -->
+            <div class="panel full-width">
+                <h2>🔍 Recent Attack Patterns</h2>
+                <div id="recentAttacksTable" class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>IP Address</th>
+                                <th>Pattern Type</th>
+                                <th>Request Count</th>
+                                <th>Severity</th>
+                                <th>Detected At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attacksTableBody">
+                            <tr>
+                                <td colspan="5" class="empty-state">No recent attacks</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+
